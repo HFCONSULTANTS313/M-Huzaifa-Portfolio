@@ -25,6 +25,7 @@ export interface PipelineNode {
 export interface AutomationProject {
   id: string;
   name: string;
+  category: 'GoHighLevel' | 'n8n' | 'API Integration Systems' | 'Other';
   campaignName: string;
   platforms: string[];
   description: string;

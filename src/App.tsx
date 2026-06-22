@@ -4,12 +4,11 @@ import {
   Terminal, Settings, ArrowRight, CheckCircle, Database, PhoneCall, 
   Globe, Code, AlertTriangle, Play, Pause, Sun, Moon, Mail, Phone, 
   MapPin, ExternalLink, Calendar, Layers, Sparkles, MessageSquare, 
-  Briefcase, Zap, Cpu, Users, RefreshCw, Send, Check
+  Briefcase, Zap, Cpu, Users, RefreshCw, Send, Check, Linkedin
 } from 'lucide-react';
 
 import { EXPIERIENCE_DATA, SKILLS_DATA, FUNNELS_DATA, AUTOMATIONS_DATA, VOICE_AGENTS_DATA, API_INTEGRATIONS_DATA } from './data';
 import { PipelineVisualizer } from './components/PipelineVisualizer';
-import { LeadCaptureSimulation } from './components/LeadCaptureSimulation';
 import { PipelineNode } from './types';
 
 export default function App() {
@@ -21,6 +20,8 @@ export default function App() {
 
   // Filter state for funnels
   const [selectedIndustry, setSelectedIndustry] = useState<string>('All');
+  const [selectedCategory, setSelectedCategory] = useState<'GoHighLevel' | 'n8n' | 'API Integration Systems' | 'Other'>('GoHighLevel');
+  const [activeAutomationId, setActiveAutomationId] = useState<string>('auto-ghl-1');
   const [activeAutomationIndex, setActiveAutomationIndex] = useState<number>(0);
   const [chatbotStep, setChatbotStep] = useState<number>(-1);
   const [copiedText, setCopiedText] = useState<string | null>(null);
@@ -60,7 +61,7 @@ export default function App() {
     ? FUNNELS_DATA 
     : FUNNELS_DATA.filter(f => f.industry === selectedIndustry);
 
-  const activeAutomation = AUTOMATIONS_DATA[activeAutomationIndex];
+  const activeAutomation = AUTOMATIONS_DATA.find(aut => aut.id === activeAutomationId) || AUTOMATIONS_DATA[0];
   const activeChatbot = VOICE_AGENTS_DATA[selectedAgentIndex] || VOICE_AGENTS_DATA[0];
 
   const handleCopyPrompt = (text: string, id: string) => {
@@ -313,21 +314,29 @@ export default function App() {
               </div>
 
               {/* Quick Metrics display */}
-              <div className="lg:col-span-4 bg-white dark:bg-slate-950 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-850 shadow-sm grid grid-cols-2 gap-4">
-                <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 text-center">
-                  <span className="text-3xl font-mono font-bold text-slate-900 dark:text-white block">9+</span>
-                  <span className="text-[10px] uppercase font-mono tracking-wider text-slate-400">Funnels Deployed</span>
+              <div className="lg:col-span-4 bg-white dark:bg-slate-950 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-850 shadow-sm grid grid-cols-2 gap-3">
+                <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 text-center flex flex-col justify-center">
+                  <span className="text-2xl font-mono font-bold text-slate-900 dark:text-white block">20+</span>
+                  <span className="text-[9.5px] uppercase font-mono tracking-wider text-slate-400 font-semibold leading-tight mt-0.5">Funnel deployed</span>
                 </div>
-                <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 text-center">
-                  <span className="text-3xl font-mono font-bold text-emerald-500 block">100k</span>
-                  <span className="text-[10px] uppercase font-mono tracking-wider text-slate-400">Campaign Scale</span>
+                <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 text-center flex flex-col justify-center">
+                  <span className="text-2xl font-mono font-bold text-indigo-500 block">35+</span>
+                  <span className="text-[9.5px] uppercase font-mono tracking-wider text-slate-400 font-semibold leading-tight mt-0.5">CRM Automation System Build</span>
                 </div>
-                <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 text-center col-span-2">
-                  <span className="text-sm font-sans font-bold text-slate-800 dark:text-slate-200 flex items-center justify-center gap-1 mb-1">
-                    <CheckCircle className="w-4 h-4 text-emerald-500" />
+                <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 text-center flex flex-col justify-center">
+                  <span className="text-2xl font-mono font-bold text-emerald-500 block">5</span>
+                  <span className="text-[9.5px] uppercase font-mono tracking-wider text-slate-400 font-semibold leading-tight mt-0.5">AI Voice & Chat Agents</span>
+                </div>
+                <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 text-center flex flex-col justify-center">
+                  <span className="text-2xl font-mono font-bold text-amber-500 block">20+</span>
+                  <span className="text-[9.5px] uppercase font-mono tracking-wider text-slate-400 font-semibold leading-tight mt-0.5">Debuged the Systems</span>
+                </div>
+                <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 text-center col-span-2">
+                  <span className="text-xs sm:text-sm font-sans font-bold text-slate-800 dark:text-slate-200 flex items-center justify-center gap-1.5 mb-1 bg-gradient-to-r from-emerald-500/5 to-teal-500/5 py-0.5 px-2 rounded-lg border border-emerald-500/10">
+                    <CheckCircle className="w-4 h-4 text-emerald-500 shrink-0" />
                     HIPAA & CMS Compliant
                   </span>
-                  <span className="text-[10px] font-sans text-slate-500 block">EMR / CRM Data Segregations</span>
+                  <span className="text-[9.5px] font-sans text-slate-500 block">EMR / CRM Data Segregations</span>
                 </div>
               </div>
             </div>
@@ -507,7 +516,7 @@ export default function App() {
               >
                 <div className="border-b border-slate-200 dark:border-slate-900 pb-4">
                   <h3 className="font-sans font-bold text-2xl text-slate-900 dark:text-white">
-                    Showcase of 9 Live Landing Pages & Funnels
+                    Showcase of Landing Pages & Funnels
                   </h3>
                   <p className="font-sans text-sm text-slate-500 dark:text-slate-400 mt-1">
                     Every landing page features precise layout hierarchy, mobile optimization, and native integration with GoHighLevel triggers.
@@ -548,7 +557,15 @@ export default function App() {
 
                         <div>
                           <h4 className="font-sans font-bold text-base text-slate-900 dark:text-white leading-tight">
-                            {funnel.name}
+                            <a 
+                              href={funnel.url}
+                              target="_blank"
+                              rel="noreferrer referrerPolicy='no-referrer'"
+                              className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+                            >
+                              {funnel.name}
+                              <ExternalLink className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors shrink-0" />
+                            </a>
                           </h4>
                           <p className="font-sans text-xs text-slate-500 dark:text-slate-400 mt-1.5 min-h-[48px] leading-relaxed">
                             {funnel.description}
@@ -599,29 +616,74 @@ export default function App() {
                 transition={{ duration: 0.25 }}
                 className="space-y-8"
               >
-                <div className="border-b border-slate-200 dark:border-slate-900 pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div className="space-y-4">
                   <div>
                     <h3 className="font-sans font-bold text-2xl text-slate-900 dark:text-white">
                       Enterprise Pipeline Audits
                     </h3>
                     <p className="font-sans text-sm text-slate-500 dark:text-slate-400 mt-1">
-                      Choose any major automation system below to load its flowchart architecture and audit parameters.
+                      Choose any major automation system below categorized by section to load its flowchart architecture and audit parameters.
                     </p>
                   </div>
-                  <div className="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-900 p-1 rounded-xl border border-slate-200/80 dark:border-slate-800">
-                    {AUTOMATIONS_DATA.map((aut, idx) => (
+                  
+                  {/* Category Selection Cards Grid */}
+                  <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                    {[
+                      { id: 'GoHighLevel', label: 'GoHighLevel', count: 8, desc: 'GHL pipelines and sub-account workflows', icon: Zap },
+                      { id: 'n8n', label: 'n8n Workflows', count: 2, desc: 'Advanced Level-1 n8n backend architectures', icon: Cpu },
+                      { id: 'API Integration Systems', label: 'API Integrations', count: 2, desc: 'Secure custom EMR, Stripe & SOAP bridges', icon: Database },
+                      { id: 'Other', label: 'Other Systems', count: 2, desc: 'Make.com campaigns and ManyChat agents', icon: Layers }
+                    ].map(cat => {
+                      const count = AUTOMATIONS_DATA.filter(a => a.category === cat.id).length;
+                      const Icon = cat.icon;
+                      return (
+                        <button
+                          key={cat.id}
+                          onClick={() => {
+                            setSelectedCategory(cat.id as any);
+                            const firstInCat = AUTOMATIONS_DATA.find(a => a.category === cat.id);
+                            if (firstInCat) {
+                              setActiveAutomationId(firstInCat.id);
+                            }
+                          }}
+                          className={`p-4 rounded-2xl border text-left transition cursor-pointer flex flex-col justify-between h-28 ${
+                            selectedCategory === cat.id
+                              ? 'bg-indigo-600 border-indigo-600 text-white shadow-md shadow-indigo-600/10'
+                              : 'bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-900 text-slate-900 dark:text-white hover:border-slate-300 dark:hover:border-slate-800'
+                          }`}
+                        >
+                          <span className="font-sans font-bold text-sm tracking-tight">{cat.label}</span>
+                          <div className="flex items-center justify-between mt-2 w-full">
+                            <span className={`text-[10px] font-mono uppercase tracking-wider block ${
+                              selectedCategory === cat.id ? 'text-indigo-100' : 'text-slate-400'
+                            }`}>
+                              {count} {count === 1 ? 'Project' : 'Projects'}
+                            </span>
+                            <div className={`w-7 h-7 rounded-full flex items-center justify-center ${
+                              selectedCategory === cat.id ? 'bg-indigo-500/40 text-indigo-100' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
+                            }`}>
+                              <Icon className="w-4 h-4" />
+                            </div>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* Active category projects pills selection */}
+                  <div className="flex flex-wrap gap-2 border-b border-slate-100 dark:border-slate-900/60 pb-5 pt-1">
+                    {AUTOMATIONS_DATA.filter(a => a.category === selectedCategory).map((aut) => (
                       <button
                         key={aut.id}
-                        onClick={() => {
-                          setActiveAutomationIndex(idx);
-                        }}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-sans font-medium transition cursor-pointer ${
-                          activeAutomationIndex === idx 
-                            ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm'
-                            : 'text-slate-500 dark:text-slate-400 hover:text-slate-700'
+                        onClick={() => setActiveAutomationId(aut.id)}
+                        className={`px-3 py-2 rounded-xl text-xs font-sans font-medium transition cursor-pointer flex items-center gap-2 ${
+                          activeAutomationId === aut.id
+                            ? 'bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 font-bold border border-indigo-200 dark:border-indigo-900/40'
+                            : 'bg-white dark:bg-slate-950 text-slate-600 dark:text-slate-400 border border-slate-200/60 dark:border-slate-900/40 hover:text-slate-900 dark:hover:text-white'
                         }`}
                       >
-                        Campaign {idx + 1}
+                        <div className={`w-1.5 h-1.5 rounded-full ${activeAutomationId === aut.id ? 'bg-indigo-500 animate-pulse' : 'bg-slate-300 dark:bg-slate-700'}`} />
+                        <span>{aut.name}</span>
                       </button>
                     ))}
                   </div>
@@ -631,8 +693,8 @@ export default function App() {
                 <div className="p-6 bg-white dark:bg-slate-950 rounded-2xl border border-slate-200/80 dark:border-slate-900 shadow-sm space-y-4">
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-slate-100 dark:border-slate-900 pb-4">
                     <div>
-                      <span className="text-[10px] font-mono font-bold text-indigo-500 uppercase tracking-widest block mb-1">
-                        ACTIVE AUTOMATION CONFIGURATION
+                      <span className="text-[10px] font-mono font-bold text-indigo-500 dark:text-indigo-400 uppercase tracking-widest block mb-1">
+                        ACTIVE SYSTEM SCHEMATIC
                       </span>
                       <h4 className="font-sans font-extrabold text-xl text-slate-900 dark:text-white tracking-tight leading-tight">
                         {activeAutomation.name}
@@ -652,13 +714,21 @@ export default function App() {
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
-                    <div className="space-y-2">
-                      <h5 className="font-bold font-sans text-xs uppercase tracking-wider text-slate-400">
-                        CAMPAIGN BRIEF & OBJECTIVES
-                      </h5>
-                      <p className="text-slate-600 dark:text-slate-350 leading-relaxed text-sm">
-                        {activeAutomation.brief}
-                      </p>
+                    <div className="space-y-4">
+                      <div className="space-y-1.5">
+                        <span className="text-[9px] font-bold font-mono text-indigo-400 tracking-wider block uppercase">SYSTEM SCOPE DESCRIPTION</span>
+                        <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-sm">
+                          {activeAutomation.description}
+                        </p>
+                      </div>
+                      <div className="space-y-1.5 pt-2 border-t border-slate-50 dark:border-slate-900/40">
+                        <h5 className="font-bold font-sans text-xs uppercase tracking-wider text-slate-400">
+                          CAMPAIGN BRIEF & OBJECTIVES
+                        </h5>
+                        <p className="text-slate-500 dark:text-slate-400 leading-relaxed text-xs font-mono">
+                          {activeAutomation.brief}
+                        </p>
+                      </div>
                     </div>
                     
                     <div className="space-y-4">
@@ -667,7 +737,7 @@ export default function App() {
                           <h5 className="font-bold font-sans text-xs uppercase tracking-wider text-slate-400">
                             DATA LOGGING & MASTER STORAGE
                           </h5>
-                          <p className="text-slate-600 dark:text-slate-400 text-xs italic font-mono mt-1">
+                          <p className="text-slate-600 dark:text-slate-350 text-xs italic font-mono mt-1">
                             💾 {activeAutomation.storage}
                           </p>
                         </div>
@@ -681,7 +751,7 @@ export default function App() {
                           <ul className="space-y-1">
                             {activeAutomation.limits.map((l, i) => (
                               <li key={i} className="text-xs text-amber-500 flex items-start gap-1.5 leading-relaxed font-mono">
-                                <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+                                <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
                                 <span>{l}</span>
                               </li>
                             ))}
@@ -1119,149 +1189,90 @@ export default function App() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -15 }}
                 transition={{ duration: 0.25 }}
-                className="space-y-12"
+                className="space-y-6"
               >
-                <div className="border-b border-slate-200 dark:border-slate-900 pb-4">
-                  <h3 className="font-sans font-bold text-2xl text-slate-900 dark:text-white">
-                    Submit Pipeline Request & visualizer
-                  </h3>
-                  <p className="font-sans text-sm text-slate-500 dark:text-slate-400 mt-1">
-                    Evaluate Huzaifa's standard automation pipelines instantly using our sandbox console, or schedule a real consulting call.
-                  </p>
-                </div>
+                {/* Elegant centered contact options */}
+                <div className="flex justify-center">
+                  <div className="w-full max-w-2xl bg-white dark:bg-slate-950 p-6 sm:p-8 rounded-3xl border border-slate-200/80 dark:border-slate-900 shadow-sm space-y-6">
+                    <div className="space-y-2 text-center">
+                      <div className="mx-auto w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 flex items-center justify-center text-indigo-600 dark:text-indigo-400 border border-indigo-100 dark:border-indigo-900/60 mb-3">
+                        <Users className="w-6 h-6" />
+                      </div>
+                      <h4 className="font-sans font-bold text-lg text-slate-900 dark:text-white">
+                        Let's Build Your Automations
+                      </h4>
+                      <p className="font-sans text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed max-w-md mx-auto">
+                        Whether you need complex comment-trigger sequence Drops, Scope of Appointment Medicare webinar compliant gates, EHR/CRM rest API middleman decoders, or high-performing design sub-account snapshots, I engineer structures that last.
+                      </p>
+                    </div>
 
-                {/* Simulated testing flow */}
-                <LeadCaptureSimulation />
-
-                {/* Standard Contact Form */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pt-4">
-                  
-                  {/* Left panel info */}
-                  <div className="lg:col-span-5 space-y-6">
-                    <h3 className="font-sans font-bold text-xl text-slate-900 dark:text-white">
-                      Let's Build Your Automations
-                    </h3>
-                    <p className="font-sans text-sm text-slate-650 dark:text-slate-400 leading-relaxed">
-                      Whether you need complex comment-trigger sequence Drops, Scope of Appointment Medicare webinar compliant gates, EHR/CRM rest API middleman decoders, or high-performing design sub-account snapshots, I engineer structures that last.
-                    </p>
-
-                    <div className="space-y-4">
-                      <div className="flex items-center gap-3 text-sm">
-                        <div className="w-9 h-9 rounded-xl bg-slate-120 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-400 shrink-0">
-                          <Mail className="w-4 h-4" />
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                      {/* Gmail/Email Connection link */}
+                      <div className="p-4 rounded-2xl border border-slate-100 dark:border-slate-900/80 bg-slate-50/50 dark:bg-slate-900/40 flex items-start gap-3 text-sm hover:border-indigo-200 dark:hover:border-indigo-950/40 transition">
+                        <div className="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-950/30 flex items-center justify-center text-rose-500 shrink-0">
+                          <Mail className="w-5 h-5" />
                         </div>
                         <div>
-                          <span className="block text-[10px] font-mono text-slate-400 uppercase">OFFICIAL EMAIL</span>
-                          <a href="mailto:huzaifanadeem2018@gmail.com" className="font-sans font-semibold text-slate-800 dark:text-white hover:underline">
+                          <span className="block text-[10px] font-mono text-slate-400 uppercase font-semibold">DIRECT GMAIL SUPPORT</span>
+                          <a 
+                            href="mailto:huzaifanadeem2018@gmail.com" 
+                            className="font-sans font-semibold text-slate-800 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 hover:underline transition-colors block text-sm mt-0.5"
+                          >
                             huzaifanadeem2018@gmail.com
                           </a>
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-3 text-sm">
-                        <div className="w-9 h-9 rounded-xl bg-slate-120 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-400 shrink-0">
-                          <Phone className="w-4 h-4" />
+                      {/* WhatsApp Trigger link */}
+                      <div className="p-4 rounded-2xl border border-slate-100 dark:border-slate-900/80 bg-slate-50/50 dark:bg-slate-900/40 flex items-start gap-3 text-sm hover:border-indigo-200 dark:hover:border-indigo-950/40 transition">
+                        <div className="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 flex items-center justify-center text-emerald-500 shrink-0">
+                          <Phone className="w-5 h-5" />
                         </div>
                         <div>
-                          <span className="block text-[10px] font-mono text-slate-400 uppercase">WHATSAPP REACH</span>
-                          <span className="font-sans font-semibold text-slate-800 dark:text-white">
+                          <span className="block text-[10px] font-mono text-slate-400 uppercase font-semibold">WHATSAPP DIRECT CHAT</span>
+                          <a 
+                            href="https://wa.me/923003300569"
+                            target="_blank"
+                            rel="noreferrer"
+                            className="font-sans font-semibold text-slate-800 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 hover:underline transition-colors block text-sm mt-0.5"
+                          >
                             +92 300 3300569
-                          </span>
+                          </a>
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-3 text-sm">
-                        <div className="w-9 h-9 rounded-xl bg-slate-120 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-400 shrink-0">
-                          <MapPin className="w-4 h-4" />
+                      {/* LinkedIn Profile link */}
+                      <div className="p-4 rounded-2xl border border-slate-100 dark:border-slate-900/80 bg-slate-50/50 dark:bg-slate-900/40 flex items-start gap-3 text-sm hover:border-indigo-200 dark:hover:border-indigo-950/40 transition">
+                        <div className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/30 flex items-center justify-center text-indigo-505 shrink-0">
+                          <Linkedin className="w-5 h-5" />
                         </div>
                         <div>
-                          <span className="block text-[10px] font-mono text-slate-400 uppercase">PRIMARY HUB</span>
-                          <span className="font-sans font-semibold text-slate-800 dark:text-white">
+                          <span className="block text-[10px] font-mono text-slate-400 uppercase font-semibold">LINKEDIN NETWORKING</span>
+                          <a 
+                            href="https://www.linkedin.com/in/muhammad-huzaifa-hf1316/"
+                            target="_blank"
+                            rel="noreferrer"
+                            className="font-sans font-semibold text-slate-800 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 hover:underline transition-colors block text-sm mt-0.5"
+                          >
+                            muhammad-huzaifa-hf1316
+                          </a>
+                        </div>
+                      </div>
+
+                      {/* Location details */}
+                      <div className="p-4 rounded-2xl border border-slate-100 dark:border-slate-900/80 bg-slate-50/50 dark:bg-slate-900/40 flex items-start gap-3 text-sm">
+                        <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-900/50 flex items-center justify-center text-slate-500 shrink-0">
+                          <MapPin className="w-5 h-5" />
+                        </div>
+                        <div>
+                          <span className="block text-[10px] font-mono text-slate-400 uppercase font-semibold">PRIMARY HUB</span>
+                          <span className="font-sans font-semibold text-slate-800 dark:text-white block text-sm mt-0.5">
                             Lahore, Pakistan
                           </span>
                         </div>
                       </div>
                     </div>
                   </div>
-
-                  {/* Contact Form input */}
-                  <form onSubmit={handleFormSubmit} className="lg:col-span-7 bg-white dark:bg-slate-950 p-6 rounded-3xl border border-slate-200/80 dark:border-slate-900 shadow-sm space-y-4">
-                    <h4 className="font-sans font-bold text-lg text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-900 pb-2">
-                      Launch GHL Engagement Ticket
-                    </h4>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div>
-                        <label className="block text-xs font-mono uppercase text-slate-400 mb-1">Your Full Name *</label>
-                        <input 
-                          type="text" 
-                          required
-                          value={contactForm.clientName}
-                          onChange={(e) => setContactForm({ ...contactForm, clientName: e.target.value })}
-                          placeholder="Dr. Jordan Roberts"
-                          className="w-full bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-indigo-500"
-                        />
-                      </div>
-
-                      <div>
-                        <label className="block text-xs font-mono uppercase text-slate-400 mb-1">Your Email Address *</label>
-                        <input 
-                          type="email" 
-                          required
-                          value={contactForm.clientEmail}
-                          onChange={(e) => setContactForm({ ...contactForm, clientEmail: e.target.value })}
-                          placeholder="jordan@medclinical.com"
-                          className="w-full bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-indigo-500"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div>
-                        <label className="block text-xs font-mono uppercase text-slate-400 mb-1">Company / Organization</label>
-                        <input 
-                          type="text" 
-                          value={contactForm.company}
-                          onChange={(e) => setContactForm({ ...contactForm, company: e.target.value })}
-                          placeholder="Boca dental wellness group"
-                          className="w-full bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-indigo-500"
-                        />
-                      </div>
-
-                      <div>
-                        <label className="block text-xs font-mono uppercase text-slate-400 mb-1">Primary Automations Need</label>
-                        <select 
-                          value={contactForm.techRequired}
-                          onChange={(e) => setContactForm({ ...contactForm, techRequired: e.target.value })}
-                          className="w-full bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-indigo-500 block"
-                        >
-                          <option value="GoHighLevel Integration">GoHighLevel Sub-accounts & Pipelines</option>
-                          <option value="AI Voice Receptionist agent">Vapi AI Voice Chatbots</option>
-                          <option value="n8n REST APIs decoders">n8n or Make.com Integration</option>
-                          <option value="Other complex systems">Custom Enterprise Webhooks</option>
-                        </select>
-                      </div>
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-mono uppercase text-slate-400 mb-1">What challenges can we resolve?</label>
-                      <textarea 
-                        rows={3}
-                        value={contactForm.customNotes}
-                        onChange={(e) => setContactForm({ ...contactForm, customNotes: e.target.value })}
-                        placeholder="We want to redirect patients after form submission into Ambula EHR and file auto-reminders..."
-                        className="w-full bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-indigo-500"
-                      />
-                    </div>
-
-                    <button 
-                      type="submit"
-                      disabled={formSubmitted}
-                      className="w-full py-2.5 text-xs font-bold font-sans rounded-xl bg-indigo-600 hover:bg-indigo-505 text-white shadow-md cursor-pointer transition disabled:opacity-50"
-                    >
-                      {formSubmitted ? 'Syncing Profile Webhook...' : 'Launch Synchronization Pipeline'}
-                    </button>
-                  </form>
                 </div>
               </motion.div>
             )}
@@ -1289,7 +1300,7 @@ export default function App() {
 
               <div className="flex items-center gap-4 text-xs font-mono">
                 <a 
-                  href="https://linkedin.com/in/muhammad-huzaifa-400201338"
+                  href="https://www.linkedin.com/in/muhammad-huzaifa-hf1316/"
                   target="_blank"
                   rel="noreferrer referrerPolicy='no-referrer'"
                   className="hover:text-indigo-500 cursor-pointer"
